@@ -16,3 +16,75 @@ add-bounds = "major"
 dev = [
     "ruff>=0.17.6,<0.18.0",
 ]
+
+[tool.ruff]
+# Ruff config: https://docs.astral.sh/ruff/settings
+preview = true
+fix = true
+
+[tool.ruff.format]
+quote-style = "single"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+  "A",        # flake8-builtins
+  "ASYNC",
+  "B",        # flake8-bugbear
+  "C4",       # flake8-comprehensions
+  "C90",      # maccabe
+  "COM",      # flake8-commas
+  "DTZ",      # flake8-datetimez
+  "E",        # pycodestyle
+  "ERA",      # flake8-eradicate
+  "EXE",      # flake8-executable
+  "F",        # pyflakes
+  "FA",       # flake8-future-annotations
+  "FBT",      # flake8-boolean-trap
+  "FLY",      # pyflint
+  "FURB",     # refurb
+  "G",        # flake8-logging-format
+  "I",        # isort
+  "ICN",      # flake8-import-conventions
+  "ISC",      # flake8-implicit-str-concat
+  "LOG",      # flake8-logging
+  "N",        # pep8-naming
+  "PERF",     # perflint
+  "PIE",      # flake8-pie
+  "PL",       # pylint
+  "PT",       # flake8-pytest-style
+  "PTH",      # flake8-use-pathlib
+  "Q",        # flake8-quotes
+  "RET",      # flake8-return
+  "RSE",      # flake8-raise
+  "RUF",      # ruff
+  "S",        # flake8-bandit
+  "SIM",      # flake8-simpify
+  "SLF",      # flake8-self
+  "SLOT",     # flake8-slots
+  "debugger", # flake8-debugger
+  "TRY",      # tryceratops
+  "UP",       # pyupgrade
+  "W",        # pycodestyle
+  "YTT",      # flake8-2020
+]
+ignore = [
+  "missing-trailing-comma",                    # missing-trailing-comma
+  "single-line-implicit-string-concatenation", # implicit string concat conflicts with `ruff format`
+  "explicit-string-concatenation",             # prefer explicit string concat over implicit concat
+  "magic-value-comparison",                    # do not report magic numbers
+  "no-self-use",                               # do not require classmethod / staticmethod when self not used
+  "useless-import-alias",                      # do not raise on `as` re-exports
+  "raise-vanilla-args",                        # long exception messages from `tryceratops`
+  "commented-out-code",                        # commented-out-code
+  "PLR09",                                     # WPS handles complexity separately
+  "redefined-loop-name",                       # allow to redefine iteration targets in for loops
+  "non-empty-init-module",                     # WPS handles `__init__.py` logic better
+  "raise-vanilla-args",                        # permit descriptive exception messages
+]
+
+external = ["WPS"]
+# Plugin configs:
+flake8-quotes.inline-quotes = "single"
+mccabe.max-complexity = 6
+pydocstyle.convention = "google"
