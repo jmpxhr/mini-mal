@@ -15,6 +15,7 @@ add-bounds = "major"
 [dependency-groups]
 dev = [
     "ruff>=0.17.6,<0.18.0",
+    "typos>=1.52.2,<2.0.0",
     "wemake-python-styleguide>=1.9.0,<2.0.0",
 ]
 
