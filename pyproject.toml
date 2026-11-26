@@ -11,3 +11,8 @@ dependencies = []
 # Docs: https://docs.astral.sh/uv/reference/settings
 package = false
 add-bounds = "major"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6,<0.18.0",
+]
