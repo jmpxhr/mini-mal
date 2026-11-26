@@ -1,0 +1,13 @@
+[project]
+name = "mini-mal"
+version = "0.1.0"
+requires-python = "==3.14.10"
+readme = "README.md"
+description = "Mini MAL application"
+classifiers = ["Private :: Do not Upload"]
+dependencies = []
+
+[tool.uv]
+# Docs: https://docs.astral.sh/uv/reference/settings
+package = false
+add-bounds = "major"
