@@ -141,3 +141,25 @@ enable_error_code = [
   "unimported-reveal",
   "unused-awaitable",
 ]
+
+plugins = ["mypy_django_plugin.main"]
+
+[[tool.mypy.overrides]]
+module = "server.apps.*.migrations.*"
+# Django migrations should not produce any errors (they are tested anyway):
+ignore_errors = true
+
+[tool.django-stubs]
+django_settings_module = 'server.settings'
+strict_settings = false
+
+[tool.pyrefly]
+# Docs: https://pyrefly.org
+project-includes = ["server"]
+preset = "strict"
+min-severity = "warn"
+
+[tool.pyrefly.errors]
+implicit-any-attribute = false
+implicit-any-empty-container = false
+implicit-any-lambda = false
