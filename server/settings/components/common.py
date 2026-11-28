@@ -85,7 +85,7 @@ LOCALE_PATHS = ('locale/',)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-STATICFILES_DIRS = []
+STATICFILES_DIRS: list[str] = []
 STATICFILES_FINDERS = (
     # STATICFILES_DIRS
     'django.contrib.staticfiles.finders.FileSystemFinder',
