@@ -19,7 +19,7 @@ ENV DJANGO_ENV=${DJANGO_ENV} \
 SHELL ["/bin/bash", "-eo", "pipefail", "-c"]
 
 # Install uv.
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /usr/local/bin/
 
 # System dependencies.
 RUN apt-get update \
