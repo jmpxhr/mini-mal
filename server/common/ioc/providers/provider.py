@@ -1,13 +1,17 @@
 from collections.abc import Callable
-from typing import Any
 
 import punq
 
 from server.common.ioc.providers.django import inject_django
 
+Provider = Callable[[punq.Container], None]
 
-def populate_dependencies(container: punq.Container) -> punq.Container:
-    """Populates dependencies for the container."""
+PROVIDERS: tuple[Provider, ...] = (inject_django,)
 
-    inject_django(container)
+
+def build_container() -> punq.Container:
+    """Create a container with all project dependencies registered."""
+    container = punq.Container()
+    for provider in PROVIDERS:
+        provider(container)
     return container
