@@ -15,9 +15,26 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+from django.conf import settings
 from django.contrib import admin
-from django.urls import path
+from django.contrib.admindocs import urls as admindocs_urls
+from django.urls import URLPattern, URLResolver, include, path
 
-urlpatterns = [
+admin.autodiscover()
+
+urlpatterns: list[URLResolver | URLPattern] = [
     path('admin/', admin.site.urls),
+    path('admin/doc/', include(admindocs_urls)),
 ]
+
+if settings.DEBUG:  # pragma: no cover
+    import debug_toolbar
+    from django.conf.urls.static import static
+
+    urlpatterns = [
+        # URLs specific only to django-debug-toolbar:
+        path('__debug__/', include(debug_toolbar.urls)),
+        *urlpatterns,
+        # Serving media files in development only:
+        *static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT),
+    ]
