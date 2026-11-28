@@ -68,3 +68,9 @@ FROM development_build AS production_build
 COPY --chown=web:web config /code/config
 COPY --chown=web:web manage.py /code/manage.py
 COPY --chown=web:web server /code/server
+
+# Gunicorn config and startup script for production.
+COPY --chown=web:web \
+  docker/django/gunicorn.sh \
+  docker/django/gunicorn_config.py \
+  /code/docker/django/

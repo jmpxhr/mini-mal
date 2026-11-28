@@ -41,8 +41,9 @@ services:
       # it to the registry tag after tests pass. Production overrides this
       # with a full registry image in docker/docker-compose.prod.yml.
       &web
-      image: "mini_mal:dev"
       init: true
+      image: "mini_mal:dev"
+      pull_policy: build
       logging: *logging-default
       build:
         target: development_build
