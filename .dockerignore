@@ -9,6 +9,7 @@ __pycache__/
 # Distribution / packaging
 .Python
 env/
+.venv/
 build/
 develop-eggs/
 dist/
@@ -64,6 +65,14 @@ Dockerfile
 docker-compose.yml
 docker-compose.override.yml
 docker/docker-compose.prod.yml
+
+# Secrets and local state.
+.git
+.gitignore
+
+# Dev-only files that are not needed at runtime:
+.pre-commit-config.yaml
+justfile
 
 # JetBrains
 .idea/

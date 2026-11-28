@@ -64,9 +64,7 @@ ENTRYPOINT ["/docker-entrypoint.sh"]
 
 FROM development_build AS production_build
 
-COPY --chown=web:web . /code
-
-RUN --mount=type=cache,target="$UV_CACHE_DIR" \
-  uv sync --frozen \
-  --no-dev \
-  --no-editable
+# Copy only what is needed at runtime.
+COPY --chown=web:web config /code/config
+COPY --chown=web:web manage.py /code/manage.py
+COPY --chown=web:web server /code/server
