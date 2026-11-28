@@ -3,13 +3,9 @@ import logging
 from django.utils.csp import CSP
 
 from server.settings.components import BASE_DIR, config
-from server.settings.components.common import (
-    DATABASES,
-    INSTALLED_APPS,
-    MIDDLEWARE,
-)
-from server.settings.components.cors import CORS_ALLOWED_ORIGINS
-from server.settings.components.csp import SECURE_CSP
+from server.settings.components.common import INSTALLED_APPS, MIDDLEWARE
+from server.settings.components.database import DATABASES
+from server.settings.components.security import CORS_ALLOWED_ORIGINS, SECURE_CSP
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -60,7 +56,10 @@ CORS_ALLOWED_ORIGINS.extend([
 # https://github.com/taobojlen/django-zeal
 
 # Should be the first in line:
-MIDDLEWARE = ('zeal.middleware.zeal_middleware', *MIDDLEWARE)
+MIDDLEWARE = (
+    'zeal.middleware.zeal_middleware',
+    *MIDDLEWARE,
+)
 
 # Logging N+1 requests:
 ZEAL_RAISE = True  # comment out if you want to allow N+1 requests

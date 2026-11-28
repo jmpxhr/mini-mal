@@ -13,10 +13,15 @@ _ENV = environ['DJANGO_ENV']
 
 _base_settings = (
     'components/common.py',
-    # 'components/logging.py',
-    'components/csp.py',
+    'components/api.py',
+    'components/authentication.py',
     'components/caches.py',
-    # 'components/api.py',
+    'components/database.py',
+    'components/mail.py',
+    'components/security.py',
+    'components/tasks.py',
+    'components/templates.py',
+    'components/logging.py',
     # Select the right env:
     f'environments/{_ENV}.py',
     # Optionally override some settings:
