@@ -120,6 +120,14 @@ flake8-quotes.inline-quotes = "single"
 mccabe.max-complexity = 6
 pydocstyle.convention = "google"
 
+
+[tool.ruff.lint.per-file-ignores]
+"server/apps/*/migrations/*.py" = ["mutable-class-default", "line-too-long"]
+"server/common/ioc/providers/*.py" = [
+  "import-outside-top-level",
+  "unused-import",
+]
+
 [tool.mypy]
 # Mypy configuration:
 # https://mypy.readthedocs.io/en/latest/config_file.html
