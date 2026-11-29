@@ -18,10 +18,41 @@ Including another URLconf
 from django.conf import settings
 from django.contrib import admin
 from django.urls import URLPattern, URLResolver, include, path
+from dmr.openapi import build_schema
+from dmr.openapi.views import OpenAPIJsonView, SwaggerView
+from dmr.plugins.msgspec import MsgspecSerializer
+from dmr.routing import Router, build_404_handler, build_500_handler
 
 admin.autodiscover()
 
+
+router_v1 = Router('v1/')
+
+router = Router('api/')
+router.include(router_v1, namespace='v1')
+
+
+schema_v1 = build_schema(router)
+
+handler404 = build_404_handler(router.prefix, serializer=MsgspecSerializer)
+handler500 = build_500_handler(router.prefix, serializer=MsgspecSerializer)
+
 urlpatterns: list[URLResolver | URLPattern] = [
+    # Apps:
+    # Api:
+    router.to_urlpatterns(namespace='api'),
+    # OpenAPI:
+    path(
+        'docs/v1/openapi.json/',
+        OpenAPIJsonView.as_view(schema_v1),
+        name='v1_openapi_json',
+    ),
+    path(
+        'docs/v1/',
+        SwaggerView.as_view(schema_v1),
+        name='v1_swagger',
+    ),
+    # Django Admin:
     path('admin/', admin.site.urls),
 ]
 
