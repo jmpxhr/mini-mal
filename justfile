@@ -4,6 +4,12 @@ set dotenv-load := false
 # Do not update the env, when running
 export UV_NO_SYNC := '1'
 
+# Every recipe runs inside the development container.
+compose := 'docker compose'
+
+# Service that has the project mounted at /code.
+service := 'web'
+
 # List all available recipes
 _default:
     @just --list --unsorted --list-submodules
@@ -67,27 +73,27 @@ mypy *args='':
 pyrefly *args:
     uv run python -m pyrefly check --remove-unused-ignores {{ args }}
 
-# Start dev server
+# Start dev server (pass compose flags, e.g. `just run -d`)
 [group('server')]
 run *args='':
-    uv run manage.py runserver {{ args }}
+    {{ compose }} up {{ service }} {{ args }}
 
 # Manage Django
 [group('server')]
 manage *args='':
-    uv run manage.py {{ args }}
+    {{ compose }} run --rm {{ service }} python manage.py {{ args }}
 
 # Run interactive shell
 [group('server')]
 shell *args='':
-    uv run manage.py shell {{ args }}
+    {{ compose }} run --rm -it {{ service }} python manage.py shell {{ args }}
 
 # Apply migrations
 [group('db')]
 migrate *args='':
-    uv run manage.py migrate {{ args }}
+    {{ compose }} run --rm {{ service }} python manage.py migrate {{ args }}
 
 # Create migrations
 [group('db')]
 make-migrations *args='':
-    uv run manage.py makemigrations {{ args }} --lint
+    {{ compose }} run --rm {{ service }} python manage.py makemigrations {{ args }} --lint
