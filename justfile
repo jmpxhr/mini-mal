@@ -1,6 +1,9 @@
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 set dotenv-load := false
 
+# Allow recipes to forward their arguments with "$@".
+set positional-arguments := true
+
 # Do not update the env, when running
 export UV_NO_SYNC := '1'
 
@@ -9,6 +12,18 @@ compose := 'docker compose'
 
 # Service that has the project mounted at /code.
 service := 'web'
+
+# Run a command in the running `web` container,
+# falling back to a one-off container when it is not up.
+[script('bash')]
+_web *args:
+    set -euo pipefail
+
+    if [[ -n "$({{ compose }} ps --quiet {{ service }})" ]]; then
+        exec {{ compose }} exec {{ service }} "$@"
+    else
+        exec {{ compose }} run --rm {{ service }} "$@"
+    fi
 
 # List all available recipes
 _default:
@@ -76,24 +91,24 @@ pyrefly *args:
 # Start dev server (pass compose flags, e.g. `just run -d`)
 [group('server')]
 run *args='':
-    {{ compose }} up {{ service }} {{ args }}
+    {{ compose }} up {{ args }}
 
 # Manage Django
 [group('server')]
-manage *args='':
-    {{ compose }} run --rm {{ service }} python manage.py {{ args }}
+manage *args:
+    @just _web python manage.py "$@"
 
 # Run interactive shell
 [group('server')]
-shell *args='':
-    {{ compose }} run --rm -it {{ service }} python manage.py shell {{ args }}
+shell *args:
+    @just _web python manage.py shell "$@"
 
 # Apply migrations
 [group('db')]
-migrate *args='':
-    {{ compose }} run --rm {{ service }} python manage.py migrate {{ args }}
+migrate *args:
+    @just _web python manage.py migrate "$@"
 
 # Create migrations
 [group('db')]
-make-migrations *args='':
-    {{ compose }} run --rm {{ service }} python manage.py makemigrations {{ args }} --lint
+make-migrations *args:
+    @just _web python manage.py makemigrations "$@" --lint
