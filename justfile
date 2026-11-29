@@ -71,6 +71,7 @@ unit:
 remove_cache:
     rm -rf .ruff_cache
     rm -rf .mypy_cache
+    rm -rf .ipython
 
 # Run all type checkers
 [group('type-check')]
