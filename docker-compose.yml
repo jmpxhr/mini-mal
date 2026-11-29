@@ -43,7 +43,6 @@ services:
       &web
       init: true
       image: "mini_mal:dev"
-      pull_policy: build
       logging: *logging-default
       build:
         target: development_build
