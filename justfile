@@ -38,14 +38,16 @@ install *args='':
 # Format code with ruff
 [group('format')]
 format:
-    uv run python -m ruff format
+    uv run ruff format
+    uv run djangofmt check --fix .
 
 # Run all linters
 [group('lint')]
 lint:
-    uv run python -m ruff check --exit-non-zero-on-fix
-    uv run python -m ruff format --check --diff
-    uv run python -m flake8 server
+    uv run ruff check --exit-non-zero-on-fix
+    uv run ruff format --check --diff
+    uv run djangofmt check --show-fixes server/
+    uv run flake8 server
 
 # Run all checks
 [group('dev')]
@@ -66,8 +68,8 @@ remove_cache:
 # Run all type checkers
 [group('type-check')]
 type-check:
-    uv run python -m mypy . --show-traceback
-    uv run python -m pyrefly check --remove-unused-ignores
+    uv run mypy . --show-traceback
+    uv run pyrefly check --remove-unused-ignores
 
 # Start dev server (pass compose flags, e.g. `just run -d`)
 [group('server')]
