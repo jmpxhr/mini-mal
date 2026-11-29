@@ -2,7 +2,7 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 set dotenv-load := false
 
 # Allow recipes to forward their arguments with "$@".
-set positional-arguments := true
+set positional-arguments
 
 # Do not update the env, when running
 export UV_NO_SYNC := '1'
@@ -26,6 +26,7 @@ _web *args:
     fi
 
 # List all available recipes
+[default]
 _default:
     @just --list --unsorted --list-submodules
 
@@ -44,17 +45,6 @@ format:
 lint:
     uv run python -m ruff check --exit-non-zero-on-fix
     uv run python -m ruff format --check --diff
-    uv run python -m flake8 server
-
-# Run ruff linter
-[group('lint')]
-ruff:
-    uv run python -m ruff check --exit-non-zero-on-fix
-    uv run python -m ruff format --check --diff
-
-# Run wps linter
-[group('lint')]
-wps:
     uv run python -m flake8 server
 
 # Run all checks
@@ -78,16 +68,6 @@ remove_cache:
 type-check:
     uv run python -m mypy . --show-traceback
     uv run python -m pyrefly check --remove-unused-ignores
-
-# Run mypy
-[group('type-check')]
-mypy *args='':
-    uv run python -m mypy . {{ args }}
-
-# Run pyrefly
-[group('type-check')]
-pyrefly *args:
-    uv run python -m pyrefly check --remove-unused-ignores {{ args }}
 
 # Start dev server (pass compose flags, e.g. `just run -d`)
 [group('server')]
