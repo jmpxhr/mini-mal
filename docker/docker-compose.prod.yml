@@ -11,27 +11,44 @@ x-logging: &logging-production
     max-file: "5"
 
 services:
+  caddy:
+    build:
+      context: .
+      dockerfile: ./docker/caddy/Dockerfile
+    restart: unless-stopped
+    logging: *logging-production
+    env_file: ./config/.env
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile # configuration
+      - caddy-config:/config # configuration autosaves
+      - caddy-data:/data # saving certificates
+      - django-static:/var/www/django/static # serving django's static
+      - django-media:/var/www/django/media # serving django's media
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - web
+    networks:
+      - proxy-net
+
   web:
-    <<:
-      # Image for production:
-      &web
+    <<: &web # Image for production:
       image: "mini_mal:prod"
       build:
         target: production_build
         args:
           DJANGO_ENV: production
-
       restart: unless-stopped
       logging: *logging-production
       volumes:
         - django-media:/var/www/django/media # since in dev it is app's folder
         - django-locale:/code/locale # since in dev it is app's folder
-
-    command: bash ./docker/django/gunicorn.sh
-    networks:
-      - proxy-net
-    expose:
-      - "8000"
+      command: bash ./docker/django/gunicorn.sh
+      networks:
+        - proxy-net
+      expose:
+        - "8000"
 
 # This task is an example of how to extend existing ones:
 #   some_worker:
@@ -48,3 +65,5 @@ networks:
 volumes:
   django-media:
   django-locale:
+  caddy-config:
+  caddy-data:

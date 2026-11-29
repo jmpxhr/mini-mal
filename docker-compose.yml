@@ -37,9 +37,8 @@ services:
 
   web:
     <<:
-      # CI builds the development image under a local tag first, then retags
-      # it to the registry tag after tests pass. Production overrides this
-      # with a full registry image in docker/docker-compose.prod.yml.
+      # Production overrides this with a full registry
+      # image in docker/docker-compose.prod.yml.
       &web
       init: true
       image: "mini_mal:dev"
