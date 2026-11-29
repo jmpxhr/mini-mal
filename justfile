@@ -15,6 +15,7 @@ service := 'web'
 
 # Run a command in the running `web` container,
 # falling back to a one-off container when it is not up.
+[no-exit-message]
 [script('bash')]
 _web *args:
     set -euo pipefail
@@ -52,17 +53,26 @@ lint:
 # Run all checks
 [group('dev')]
 [group('tests')]
-test: lint type-check unit
+test: lint type-check unit django_checks
+
+# Run dajgno checks
+[group('tests')]
+[no-exit-message]
+django_checks:
+    @just _web python manage.py check
 
 # Run unit tests
 [group('tests')]
+[no-exit-message]
 unit:
+    @just _web pytest
 
 # Remove cache dirs
 [group('dev')]
 remove_cache:
     rm -rf .ruff_cache
     rm -rf .mypy_cache
+    rm -rf .pytest_cache
     rm -rf .ipython
 
 # Run all type checkers
