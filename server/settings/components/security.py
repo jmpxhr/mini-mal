@@ -37,5 +37,5 @@ SECURE_CSP: dict[str, list[str | CSP]] = {
     'style-src': [CSP.SELF, CSP.NONCE],
     'img-src': [CSP.SELF],
     'font-src': [CSP.SELF],
-    'connect-src': [],
+    'connect-src': [CSP.SELF],
 }
