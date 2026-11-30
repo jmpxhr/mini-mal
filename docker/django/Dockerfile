@@ -65,7 +65,6 @@ ENTRYPOINT ["/docker-entrypoint.sh"]
 FROM development_build AS production_build
 
 # Copy only what is needed at runtime.
-COPY --chown=web:web config /code/config
 COPY --chown=web:web locale /code/locale
 COPY --chown=web:web server /code/server
 COPY --chown=web:web manage.py /code/manage.py
