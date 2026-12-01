@@ -1,30 +1,8 @@
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 set dotenv-load := false
 
-# Allow recipes to forward their arguments with "$@".
-set positional-arguments
-
 # Do not update the env, when running
 export UV_NO_SYNC := '1'
-
-# Every recipe runs inside the development container.
-compose := 'docker compose'
-
-# Service that has the project mounted at /code.
-service := 'web'
-
-# Run a command in the running `web` container,
-# falling back to a one-off container when it is not up.
-[no-exit-message]
-[script('bash')]
-_web *args:
-    set -euo pipefail
-
-    if [[ -n "$({{ compose }} ps --quiet {{ service }})" ]]; then
-        exec {{ compose }} exec {{ service }} "$@"
-    else
-        exec {{ compose }} run --rm {{ service }} "$@"
-    fi
 
 # List all available recipes
 [default]
@@ -55,17 +33,17 @@ lint:
 [group('tests')]
 test: lint type-check unit django_checks
 
-# Run dajgno checks
+# Run django checks
 [group('tests')]
 [no-exit-message]
 django_checks:
-    @just _web python manage.py check
+    uv run manage.py check
 
 # Run unit tests
 [group('tests')]
 [no-exit-message]
 unit:
-    @just _web pytest
+    uv run pytest
 
 # Remove cache dirs
 [group('dev')]
@@ -73,6 +51,7 @@ remove_cache:
     rm -rf .ruff_cache
     rm -rf .mypy_cache
     rm -rf .pytest_cache
+    rm -rf .cache
     rm -rf .ipython
 
 # Run all type checkers
@@ -84,24 +63,29 @@ type-check:
 # Start dev server (pass compose flags, e.g. `just run -d`)
 [group('server')]
 run *args='':
-    {{ compose }} up {{ args }}
+    docker compose up {{ args }}
 
 # Manage Django
 [group('server')]
 manage *args:
-    @just _web python manage.py "$@"
+    uv run  manage.py {{ args }}
 
 # Run interactive shell
 [group('server')]
-shell *args:
-    @just _web python manage.py shell "$@"
+shell mode="local" *args:
+    #!/usr/bin/env bash
+    if [ "{{ mode }}" = "-c" ]; then
+        docker compose exec web python manage.py shell {{ args }}
+    else
+        uv run manage.py shell {{ args }}
+    fi
 
 # Apply migrations
 [group('db')]
 migrate *args:
-    @just _web python manage.py migrate "$@"
+    uv run manage.py migrate {{ args }}
 
 # Create migrations
 [group('db')]
 make-migrations *args:
-    @just _web python manage.py makemigrations "$@" --lint
+    uv run manage.py makemigrations {{ args }} --lint
