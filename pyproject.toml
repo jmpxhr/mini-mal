@@ -38,6 +38,7 @@ django-extras = [
   "django-extra-checks>=0.17.0,<0.18.0",
   "django-migration-linter>=7.0.0,<8.0.0",
   "django-safe-migrations>=0.7.1,<0.8.0",
+  "django-watchfiles>=1.4.0,<2.0.0",
   "django-zeal>=2.3.0,<3.0.0",
 ]
 lint = [

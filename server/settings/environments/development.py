@@ -32,6 +32,8 @@ INSTALLED_APPS += (
     'django_safe_migrations',
     # django-extra-checks:
     'extra_checks',
+    # django-watchfiles
+    'django_watchfiles',
 )
 
 # Django debug toolbar:
