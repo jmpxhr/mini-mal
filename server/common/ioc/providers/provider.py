@@ -2,11 +2,11 @@ from collections.abc import Callable
 
 import punq
 
-from server.common.ioc.providers.django import inject_django
+from server.common.ioc.providers.django import django_provider
 
-Provider = Callable[[punq.Container], None]
+type Provider = Callable[[punq.Container], None]
 
-PROVIDERS: tuple[Provider, ...] = (inject_django,)
+PROVIDERS: tuple[Provider, ...] = (django_provider,)
 
 
 def build_container() -> punq.Container:

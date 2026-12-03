@@ -1,7 +1,7 @@
 import punq
 
 
-def inject_django(container: punq.Container) -> None:
+def django_provider(container: punq.Container) -> None:
     from django.conf import LazySettings, settings
 
     container.register(
