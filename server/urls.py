@@ -23,6 +23,8 @@ from dmr.openapi.views import OpenAPIJsonView, SwaggerView
 from dmr.plugins.msgspec import MsgspecSerializer
 from dmr.routing import Router, build_404_handler, build_500_handler
 
+from server.apps.accounts import urls as accounts_urls
+
 admin.autodiscover()
 
 
@@ -39,6 +41,13 @@ handler500 = build_500_handler(router.prefix, serializer=MsgspecSerializer)
 
 urlpatterns: list[URLResolver | URLPattern] = [
     # Apps:
+    path(
+        'u/',
+        include(
+            accounts_urls,
+            namespace='accounts',
+        ),
+    ),
     # Api:
     router.to_urlpatterns(namespace='api'),
     # OpenAPI:

@@ -20,7 +20,7 @@ SECRET_KEY = config('DJANGO_SECRET_KEY')
 
 # Application definition
 
-_APPS: tuple[str, ...] = ()
+_APPS: tuple[str, ...] = ('server.apps.accounts',)
 
 _DJANGO_APPS: tuple[str, ...] = (
     # default django apps
