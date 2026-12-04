@@ -62,7 +62,7 @@ type-check:
 
 # Start dev server (pass compose flags, e.g. `just run -d`)
 [group('server')]
-run *args='':
+up *args='':
     docker compose up {{ args }}
 
 # Manage Django
