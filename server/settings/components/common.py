@@ -81,6 +81,7 @@ USE_I18N = True
 LANGUAGES = (('en', _('English')),)
 LOCALE_PATHS = ('locale/',)
 
+AUTH_USER_MODEL = 'accounts.User'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
