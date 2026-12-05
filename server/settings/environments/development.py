@@ -1,4 +1,3 @@
-import logging
 import socket
 
 from django.utils.csp import CSP
@@ -25,7 +24,6 @@ ALLOWED_HOSTS = [
 INSTALLED_APPS += (
     # Better debug:
     'debug_toolbar',
-    'zeal',
     # Linting migrations:
     'django_migration_linter',
     # Detect unsafe migrations:
@@ -64,24 +62,6 @@ CORS_ALLOWED_ORIGINS.extend([
     'http://localhost',
     'http://127.0.0.1',
 ])
-
-
-# django-zeal
-# https://github.com/taobojlen/django-zeal
-
-# Should be the first in line:
-MIDDLEWARE = (
-    'zeal.middleware.zeal_middleware',
-    *MIDDLEWARE,
-)
-
-# Logging N+1 requests:
-ZEAL_RAISE = True  # comment out if you want to allow N+1 requests
-ZEAL_SHOW_ALL_CALLERS = True
-ZEAL_LOGGER = logging.getLogger('django')
-ZEAL_ALLOWLIST = [
-    {'model': 'admin.*'},
-]
 
 # django-migration-linter
 # https://github.com/3YOURMIND/django-migration-linter

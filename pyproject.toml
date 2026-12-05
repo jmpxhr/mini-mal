@@ -168,7 +168,12 @@ module = "server.apps.*.migrations.*"
 # Django migrations should not produce any errors (they are tested anyway):
 ignore_errors = true
 
-[tool.pytest.ini_options]
+[tool.pytest_env]
+# pytest-env configuration:
+# https://github.com/pytest-dev/pytest-env
+DJANGO_ENV = 'test'
+
+[tool.pytest]
 # pytest configuration:
 # https://docs.pytest.org/en/stable/customize.html
 
