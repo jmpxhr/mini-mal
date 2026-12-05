@@ -607,6 +607,7 @@ dev = [
     { name = "pyrefly" },
     { name = "pytest" },
     { name = "pytest-django" },
+    { name = "pytest-env" },
     { name = "ruff" },
     { name = "wemake-python-styleguide" },
 ]
@@ -616,7 +617,6 @@ django-extras = [
     { name = "django-migration-linter" },
     { name = "django-safe-migrations" },
     { name = "django-watchfiles" },
-    { name = "django-zeal" },
 ]
 lint = [
     { name = "djangofmt" },
@@ -624,8 +624,10 @@ lint = [
     { name = "wemake-python-styleguide" },
 ]
 test = [
+    { name = "django-zeal" },
     { name = "pytest" },
     { name = "pytest-django" },
+    { name = "pytest-env" },
 ]
 type-check = [
     { name = "django-stubs", extra = ["compatible-mypy"] },
@@ -662,6 +664,7 @@ dev = [
     { name = "pyrefly", specifier = ">=1.5.0,<2.0.0" },
     { name = "pytest", specifier = ">=9.2.0,<10.0.0" },
     { name = "pytest-django", specifier = ">=4.14.0,<5.0.0" },
+    { name = "pytest-env", specifier = ">=1.9.0,<2.0.0" },
     { name = "ruff", specifier = ">=0.17.6,<0.18.0" },
     { name = "wemake-python-styleguide", specifier = ">=1.9.0,<2.0.0" },
 ]
@@ -671,7 +674,6 @@ django-extras = [
     { name = "django-migration-linter", specifier = ">=7.0.0,<8.0.0" },
     { name = "django-safe-migrations", specifier = ">=0.7.1,<0.8.0" },
     { name = "django-watchfiles", specifier = ">=1.4.0,<2.0.0" },
-    { name = "django-zeal", specifier = ">=2.3.0,<3.0.0" },
 ]
 lint = [
     { name = "djangofmt", specifier = ">=1.2.0,<2.0.0" },
@@ -679,8 +681,10 @@ lint = [
     { name = "wemake-python-styleguide", specifier = ">=1.9.0,<2.0.0" },
 ]
 test = [
+    { name = "django-zeal", specifier = ">=2.3.0,<3.0.0" },
     { name = "pytest", specifier = ">=9.2.0,<10.0.0" },
     { name = "pytest-django", specifier = ">=4.14.0,<5.0.0" },
+    { name = "pytest-env", specifier = ">=1.9.0,<2.0.0" },
 ]
 type-check = [
     { name = "django-stubs", extras = ["compatible-mypy"], specifier = ">=6.1.2,<7.0.0" },
@@ -987,12 +991,34 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest-env"
+version = "1.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pytest" },
+    { name = "python-dotenv" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2b/5f/43354bad22eb548a002d9abcf578615946398f5a4d0b78ad92622737faf3/pytest_env-1.9.0.tar.gz", hash = "sha256:bac832a14b567ea025be79bd982c64785156b2475a5e416b7f6f561576a6d2e7", size = 67091, upload-time = "2026-12-04T17:31:54.133Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c1/d8/37245e20cc69a9457d51c5e7e9e37a2bcefcfc5acc331ba9544bafb1b800/pytest_env-1.9.0-py3-none-any.whl", hash = "sha256:f2796e8ec046074b90d97114246f511a3b70bd1611685f7d08d657eaa14b4669", size = 66620, upload-time = "2026-12-04T17:31:52.917Z" },
+]
+
+[[package]]
 name = "python-decouple"
 version = "3.8"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e1/97/373dcd5844ec0ea5893e13c39a2c67e7537987ad8de3842fe078db4582fa/python-decouple-3.8.tar.gz", hash = "sha256:ba6e2657d4f376ecc46f77a3a615e058d93ba5e465c01bbe57289bfb7cce680f", size = 9612, upload-time = "2023-03-01T19:38:38.143Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a2/d4/9193206c4563ec771faf2ccf54815ca7918529fe81f6adb22ee6d0e06622/python_decouple-3.8-py3-none-any.whl", hash = "sha256:d0d45340815b25f4de59c974b855bb38d03151d81b037d9e3f463b0c9f8cbd66", size = 9947, upload-time = "2023-03-01T19:38:36.015Z" },
+]
+
+[[package]]
+name = "python-dotenv"
+version = "1.2.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz", hash = "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0", size = 60824, upload-time = "2026-10-01T05:36:10Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl", hash = "sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc", size = 23266, upload-time = "2026-10-01T05:36:08.633Z" },
 ]
 
 [[package]]
