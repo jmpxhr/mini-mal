@@ -135,6 +135,7 @@ pydocstyle.convention = "google"
   "import-outside-top-level",
   "unused-import",
 ]
+"tests/*.py" = ["assert"]
 
 [tool.mypy]
 # Mypy configuration:

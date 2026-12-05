@@ -9,17 +9,3 @@ def _media_root(
 ) -> None:
     """Forces django to save media files into temp folder."""
     settings.MEDIA_ROOT = tmpdir_factory.mktemp('media', numbered=True)
-
-
-@pytest.fixture(autouse=True)
-def _password_hashers(settings: LazySettings) -> None:
-    """Forces django to use fast password hashers for tests."""
-    settings.PASSWORD_HASHERS = [
-        'django.contrib.auth.hashers.MD5PasswordHasher',
-    ]
-
-
-@pytest.fixture(autouse=True)
-def _auth_backends(settings: LazySettings) -> None:
-    """Deactivates security backend."""
-    settings.AUTHENTICATION_BACKENDS = ('django.contrib.auth.backends.ModelBackend',)
