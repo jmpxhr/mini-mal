@@ -20,6 +20,7 @@ ZEAL_ALLOWLIST = [
     {'model': 'admin.*'},
     {'model': 'auth.*'},
     {'model': 'sessions.*'},
+    {'model': 'accounts.User', 'field': 'get()'},
 ]
 
 CACHES = {
