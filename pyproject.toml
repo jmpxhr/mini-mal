@@ -48,7 +48,6 @@ lint = [
 test = [
   "pytest>=9.2.0,<10.0.0",
   "pytest-django>=4.14.0,<5.0.0",
-  "pytest-env>=1.9.0,<2.0.0",
   "django-zeal>=2.3.0,<3.0.0",
   "django-test-migrations>=1.7.0,<2.0.0",
   "hypothesis>=6.170.29,<7.0.0",
@@ -173,11 +172,6 @@ plugins = ["mypy_django_plugin.main"]
 module = "server.apps.*.migrations.*"
 # Django migrations should not produce any errors (they are tested anyway):
 ignore_errors = true
-
-[tool.pytest_env]
-# pytest-env configuration:
-# https://github.com/pytest-dev/pytest-env
-DJANGO_ENV = 'test'
 
 [tool.pytest]
 # pytest configuration:

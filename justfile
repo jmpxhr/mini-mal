@@ -40,6 +40,7 @@ django_checks:
     uv run manage.py check
 
 # Run unit tests
+[env('DJANGO_ENV', 'test')]
 [group('tests')]
 [no-exit-message]
 unit:
