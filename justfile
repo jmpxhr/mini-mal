@@ -53,6 +53,7 @@ remove_cache:
     rm -rf .pytest_cache
     rm -rf .cache
     rm -rf .ipython
+    rm -rf .hypothesis
 
 # Run all type checkers
 [group('type-check')]
